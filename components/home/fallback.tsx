@@ -1,7 +1,7 @@
 import React from "react";
 import DataTable from "@/components/DataTable";
 
-type FallbackRow = { id: number};
+type FallbackRow = { id: number };
 
 export const CoinOverviewFallback = () => {
   return (

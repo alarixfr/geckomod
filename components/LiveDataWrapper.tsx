@@ -69,12 +69,13 @@ const LiveDataWrapper = ({
         livePrice={price?.usd ?? coin.market_data.current_price.usd}
         livePriceChangePercentage24h={
           price?.change24h ??
-          coin.market_data.price_change_percentage_24h_in_currency.usd
+          coin.market_data.price_change_percentage_24h_in_currency?.usd ??
+          0
         }
         priceChangePercentage30d={
-          coin.market_data.price_change_percentage_30d_in_currency.usd
+          coin.market_data.price_change_percentage_30d_in_currency?.usd ?? 0
         }
-        priceChange24h={coin.market_data.price_change_24h_in_currency.usd}
+        priceChange24h={coin.market_data.price_change_24h_in_currency?.usd ?? 0}
       />
       <Separator className="divider" />
 

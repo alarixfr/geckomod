@@ -1,8 +1,8 @@
-import Image from 'next/image';
-import { cn } from '@/lib/utils';
-import { formatCurrency, formatPercentage } from '@/lib/utils';
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { formatCurrency, formatPercentage } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, TrendingDown } from 'lucide-react';
+import { TrendingUp, TrendingDown } from "lucide-react";
 
 const CoinHeader = ({
   livePriceChangePercentage24h,
@@ -18,38 +18,40 @@ const CoinHeader = ({
 
   const stats = [
     {
-      label: 'Today',
+      label: "Today",
       value: livePriceChangePercentage24h,
       isUp: isTrendingUp,
       formatter: formatPercentage,
       showIcon: true,
     },
     {
-      label: '30 Days',
+      label: "30 Days",
       value: priceChangePercentage30d,
       isUp: isThirtyDayUp,
       formatter: formatPercentage,
       showIcon: true,
     },
     {
-      label: 'Price Change (24h)',
+      label: "Price Change (24h)",
       value: priceChange24h,
       isUp: isPriceChangeUp,
       formatter: formatCurrency,
       showIcon: false,
     },
   ];
-  
+
   return (
     <div id="coin-header">
       <h3>{name}</h3>
-      
+
       <div className="info">
         <Image src={image} alt={name} width={77} height={77} />
 
         <div className="price-row">
           <h1>{formatCurrency(livePrice)}</h1>
-          <Badge className={cn('badge', isTrendingUp ? 'badge-up' : 'badge-down')}>
+          <Badge
+            className={cn("badge", isTrendingUp ? "badge-up" : "badge-down")}
+          >
             {formatPercentage(livePriceChangePercentage24h)}
             {isTrendingUp ? <TrendingUp /> : <TrendingDown />}
             (24h)
@@ -63,9 +65,9 @@ const CoinHeader = ({
             <p className="label">{stat.label}</p>
 
             <div
-              className={cn('value', {
-                'text-green-500': stat.isUp,
-                'text-red-500': !stat.isUp,
+              className={cn("value", {
+                "text-green-500": stat.isUp,
+                "text-red-500": !stat.isUp,
               })}
             >
               <p>{stat.formatter(stat.value)}</p>
@@ -80,7 +82,7 @@ const CoinHeader = ({
         ))}
       </ul>
     </div>
-  )
+  );
 };
 
 export default CoinHeader;

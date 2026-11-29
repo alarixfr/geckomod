@@ -9,7 +9,7 @@ const Categories = async () => {
   let categories: Category[] | null = null;
 
   try {
-    categories = await fetcher<Category[]>("/coiins/categories");
+    categories = await fetcher<Category[]>("/coins/categories");
   } catch (error) {
     console.error("Error fetching categories:", error);
   }

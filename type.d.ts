@@ -197,13 +197,13 @@ interface CoinDetailsData {
     };
     price_change_24h_in_currency: {
       usd: number;
-    };
+    } | null;
     price_change_percentage_24h_in_currency: {
       usd: number;
-    };
+    } | null;
     price_change_percentage_30d_in_currency: {
       usd: number;
-    };
+    } | null;
     market_cap: {
       usd: number;
     };
