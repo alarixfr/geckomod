@@ -12,7 +12,12 @@ import {
 } from "@/components/ui/command";
 import { Button } from "./ui/button";
 import { searchCoins } from "@/lib/coingecko.actions";
-import { Search as SearchIcon, TrendingDown, TrendingUp } from "lucide-react";
+import {
+  Search as SearchIcon,
+  TrendingDown,
+  TrendingUp,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import { cn, formatPercentage } from "@/lib/utils";
 import useSWR from "swr";
@@ -78,6 +83,11 @@ export const SearchModal = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
 
+  const handleClear = () => {
+    setSearchQuery("");
+    setDebouncedQuery("");
+  };
+
   useDebounce(
     () => {
       setDebouncedQuery(searchQuery.trim().toLocaleLowerCase());
@@ -109,8 +119,7 @@ export const SearchModal = ({
 
   const handleSelect = (coinId: string) => {
     setOpen(false);
-    setSearchQuery("");
-    setDebouncedQuery("");
+    handleClear();
     router.push(`/coins/${coinId}`);
   };
 
@@ -135,12 +144,40 @@ export const SearchModal = ({
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen} className="dialog">
-        <div className="cmd-input">
+        <div className="dialog-header">
+          <p>Search coins</p>
+          <button
+            type="button"
+            className="close-button"
+            aria-label="close search"
+            onClick={() => setOpen(false)}
+          >
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="search-field">
+          <SearchIcon size={16} className="search-field-icon" />
           <CommandInput
-            placeholder="Search for a token by name or symbol"
+            aria-label="Search coins"
+            autoFocus
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Search coins by name or symbol..."
             value={searchQuery}
             onValueChange={setSearchQuery}
+            className="search-field-input"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              className="clear-button"
+              aria-label="clear search"
+              onClick={handleClear}
+            >
+              <X size={16} />
+            </button>
+          )}
         </div>
 
         <CommandList className="list custom-scrollbar">
@@ -181,6 +218,22 @@ export const SearchModal = ({
             </CommandGroup>
           )}
         </CommandList>
+
+        <div className="dialog-footer">
+          <span>
+            <kbd className="hint-key">↑</kbd>
+            <kbd className="hint-key">↓</kbd>
+            navigate
+          </span>
+          <span>
+            <kbd className="hint-key">↩</kbd>
+            open
+          </span>
+          <span>
+            <kbd className="hint-key">Esc</kbd>
+            close
+          </span>
+        </div>
       </CommandDialog>
     </div>
   );

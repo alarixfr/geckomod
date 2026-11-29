@@ -113,10 +113,13 @@ const CommandDialog = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-[12vh]"
       onMouseDown={() => onOpenChange?.(false)}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search coins"
         className={cn(
           "w-full max-w-lg rounded-lg border bg-white text-black",
           className,
