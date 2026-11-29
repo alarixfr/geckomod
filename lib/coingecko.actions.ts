@@ -144,12 +144,12 @@ export async function getPools(
 }
 
 export async function searchCoins(query: string): Promise<SearchCoin[]> {
-  const trimmed = query.trim();
+  const trimmed = query.trim().toLowerCase();
 
   if (!trimmed) return [];
 
   const data = await fetcher<{ coins?: SearchCoin[] }>(
-    "/search/query",
+    "/search",
     { query: trimmed },
     0,
   );

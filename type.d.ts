@@ -91,7 +91,7 @@ interface SearchCoin {
   market_cap_rank: number | null;
   thumb: string;
   large: string;
-  data: {
+  data?: {
     price?: number;
     price_change_percentage_24h: number;
   };

@@ -22,17 +22,14 @@ const TRENDING_LIMIT = 8;
 const SEARCH_LIMIT = 10;
 
 const SearchItem = ({ coin, onSelect, isActiveName }: SearchItemProps) => {
-  const isSearchCoin =
-    typeof coin.data?.price_change_percentage_24h === "number";
-
-  const change = isSearchCoin
-    ? ((coin as SearchCoin).data?.price_change_percentage_24h ?? 0)
-    : ((coin as TrendingCoin["item"]).data.price_change_percentage_24h?.usd ??
-      0);
+  const change =
+    (coin as SearchCoin).data?.price_change_percentage_24h ??
+    (coin as TrendingCoin["item"]).data?.price_change_percentage_24h?.usd;
 
   return (
     <CommandItem
       value={coin.id}
+      keywords={[coin.name, coin.symbol]}
       onSelect={() => onSelect(coin.id)}
       className="search-item"
     >
@@ -48,17 +45,23 @@ const SearchItem = ({ coin, onSelect, isActiveName }: SearchItemProps) => {
       </div>
 
       <div
-        className={cn("coin-chane", {
-          "text-green-500": change > 0,
-          "text-red-500": change < 0,
+        className={cn("coin-change", {
+          "text-green-500": change !== undefined && change > 0,
+          "text-red-500": change !== undefined && change < 0,
         })}
       >
-        {change > 0 ? (
-          <TrendingUp size={14} className="text-green-500" />
+        {change === undefined ? (
+          "-"
         ) : (
-          <TrendingDown size={14} className="text-red-500" />
+          <>
+            {change > 0 ? (
+              <TrendingUp size={14} className="text-green-500" />
+            ) : (
+              <TrendingDown size={14} className="text-red-500" />
+            )}
+            <span>{formatPercentage(Math.abs(change))}</span>
+          </>
         )}
-        <span>{formatPercentage(Math.abs(change))}</span>
       </div>
     </CommandItem>
   );
@@ -77,7 +80,7 @@ export const SearchModal = ({
 
   useDebounce(
     () => {
-      setDebouncedQuery(searchQuery.trim());
+      setDebouncedQuery(searchQuery.trim().toLocaleLowerCase());
     },
     300,
     [searchQuery],
@@ -126,7 +129,7 @@ export const SearchModal = ({
       <Button variant="ghost" onClick={() => setOpen(true)} className="trigger">
         <SearchIcon size={18} />
         Search
-        <kbd className="text-xs">
+        <kbd className="kbd">
           <span className="text-xs">⌘</span>
         </kbd>
       </Button>

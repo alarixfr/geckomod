@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Command as CommandPrimitive } from "cmdk";
+import { Command as CommandPrimitive, defaultFilter } from "cmdk";
 import { cn } from "@/lib/utils";
 
 const Command = React.forwardRef<
@@ -12,6 +12,13 @@ const Command = React.forwardRef<
     ref={ref}
     className={cn("flex h-full w-full flex-col overflow-hidden", className)}
     {...props}
+    filter={(value, search, keywords) =>
+      defaultFilter(
+        value.toLowerCase(),
+        search.toLowerCase(),
+        keywords?.map((keyword) => keyword.toLowerCase()),
+      )
+    }
   />
 ));
 Command.displayName = "Command";
