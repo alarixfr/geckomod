@@ -9,7 +9,7 @@ by @alarixfr
 
 https://geckomod.vercel.app/
 
-## What is CoinGecko?
+## What is GeckoMod?
 
 GeckoMod is an advanced high-performance crypto analytics dashboard built with Next.js 16, TailwindCSS v4, and shadcn/ui.
 
