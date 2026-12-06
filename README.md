@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GeckoMod
 
-## Getting Started
+![GeckoMod Logo](./public/logo.svg)
 
-First, run the development server:
+Web based custom crypto trading terminal build on top of CoinGecko API using Next.js
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Made for Hackclub Phantom
+by @alarixfr
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+https://geckomodalarixfr.vercel.app/
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What is CoinGecko?
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GeckoMod is an advanced high-performance crypto analytics dashboard built with Next.js 16, TailwindCSS v4, and shadcn/ui.
 
-## Learn More
+GeckoMod able to deliver real-time market intelligence via CounGecko's API and WebSockets
 
-To learn more about Next.js, take a look at the following resources:
+GeckoMod features interactive TradingView candlestick charts to visualize OHLCV data with high precision.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Next.js
+- TypeScript
+- TailwindCSS
+- shadcn/ui
+- CoinGecko API
+- TradingView
 
-## Deploy on Vercel
+## Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Home Dashboard
+- Token Discovery Page
+- Detailed Token Overview
+- Interactive Candlestick Chart
+- Real-Time Trades & Orderbook
+- Currency Converter
+- Exchange & Trading Pairs
+- Search Token
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Quick Start
+
+1. Prequisites:
+   - Git
+   - Node.js
+   - npm
+2. Clone Repo:
+   ```
+   git clone https://github.com/alarixfr/geckomod.git
+   cd geckomod
+   ```
+3. Install Dependencies:
+   ```
+   npm Install
+   ```
+4. Set Environment Variables:
+   ```
+   COINGECKO_BASE_URL=https://api.coingecko.com/api/v3
+   COINGECKO_API_KEY=KEY
+
+   NEXT_PUBLIC_COINGECKO_WEBSOCKET_URL=wss://stream.coingecko.com/v1
+   NEXT_PUBLIC_COINGECKO_API_KEY=KEY
+   ```
+5. Run:
+   ```
+   npm run dev
+   ```
+6. Open:
+   https://localhost:3000
