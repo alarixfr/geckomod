@@ -7,7 +7,7 @@ Web based custom crypto trading terminal build on top of CoinGecko API using Nex
 Made for Hackclub Phantom
 by @alarixfr
 
-https://geckomodalarixfr.vercel.app/
+https://geckomod.vercel.app/
 
 ## What is CoinGecko?
 
